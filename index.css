@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  /* Premium Indigo/Purple Palette */
+  --background: 250 20% 98%;
+  --foreground: 224 71% 4%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 224 71% 4%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 71% 4%;
+
+  --primary: 262 83% 58%;
+  --primary-foreground: 210 20% 98%;
+
+  --secondary: 250 20% 96%;
+  --secondary-foreground: 220 10% 20%;
+
+  --muted: 250 20% 96%;
+  --muted-foreground: 220 10% 45%;
+
+  --accent: 262 83% 96%;
+  --accent-foreground: 262 83% 58%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 262 83% 58%;
+  
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 224 71% 4%;
+  --foreground: 210 20% 98%;
+
+  --card: 224 71% 6%;
+  --card-foreground: 210 20% 98%;
+
+  --popover: 224 71% 6%;
+  --popover-foreground: 210 20% 98%;
+
+  --primary: 263 70% 50%;
+  --primary-foreground: 210 20% 98%;
+
+  --secondary: 215 27% 16%;
+  --secondary-foreground: 210 20% 98%;
+
+  --muted: 215 27% 16%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 215 27% 16%;
+  --accent-foreground: 210 20% 98%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 215 27% 16%;
+  --input: 215 27% 16%;
+  --ring: 263 70% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl dark:bg-black/50 dark:border-white/10;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-indigo-500;
+  }
+}
